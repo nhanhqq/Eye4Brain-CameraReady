@@ -1,0 +1,130 @@
+# Leave-One-Component-Out (LOCO) Ablation Catalog (P00–P16)
+# All variants are trained under the identical full 150-epoch protocol, folds, and seeds.
+
+P00:
+  name: Full Eye4Brain
+  description: Complete Eye4Brain architecture with all multimodal, temporal, quantum, and expert pathways.
+  model: {}
+  training: {}
+
+P01:
+  name: w/o EEG Spatial Graph
+  description: Replace 62-electrode spatial graph encoder with fixed anatomical regional pooling.
+  model:
+    graph_eeg: false
+  training: {}
+
+P02:
+  name: w/o Eye Group Encoder
+  description: Replace five semantic eye-group projectors with one shared flat projector replicated into five slots.
+  model:
+    eye_group_encoder: false
+  training: {}
+
+P03:
+  name: w/o Temporal Alignment
+  description: Remove bidirectional lag-aware cross-modal temporal attention across offsets (-1, 0, +1).
+  model:
+    temporal_alignment: false
+  training: {}
+
+P04:
+  name: w/o Temporal Mixer
+  description: Replace depthwise-pointwise temporal mixer and attention pooling with masked temporal mean.
+  model:
+    temporal_pool: masked-mean
+  training: {}
+
+P05:
+  name: w/o Quantum Q/K
+  description: Remove 4-qubit quantum query/key cross-attention and 24D<->8D adapters; retain classical cross-attention.
+  model:
+    no_quantum_cross: true
+  training: {}
+
+P06:
+  name: w/o Classical Cross-Attention
+  description: Remove classical multi-head cross-attention; retain quantum cross-attention interaction.
+  model:
+    no_classical_cross: true
+  training: {}
+
+P07:
+  name: w/o Quantum Residual
+  description: Remove 4-qubit fusion PQC and entropy/disagreement gate; forward classical latent directly to final head.
+  model:
+    no_quantum_residual: true
+  training: {}
+
+P08:
+  name: w/o Shared/Private
+  description: Replace shared-private decomposition with direct concatenation of pooled EEG and Eye embeddings.
+  model:
+    fusion_decomposition: concat
+  training: {}
+
+P09:
+  name: w/o Token Fusion
+  description: Remove flattened attended-token residual pathway into the 16D latent.
+  model:
+    fusion_hidden: 0
+  training: {}
+
+P10:
+  name: w/o Raw Fusion
+  description: Disable separate reliability-gated raw feature fusion pathway.
+  model:
+    separate_feature_fusion: false
+    feature_hidden: 0
+  training: {}
+
+P11:
+  name: w/o Channel Residual
+  description: Remove 62-channel multi-scale EEG temporal-spatial residual bypass.
+  model:
+    channel_hidden: 0
+    channel_scale_init: 0.0
+  training: {}
+
+P12:
+  name: w/o Statistical Fusion
+  description: Remove mean/standard-deviation statistical logit branch.
+  model:
+    statistics_hidden: 0
+  training: {}
+
+P13:
+  name: w/o Expert Fusion
+  description: Use joint multimodal classifier only; remove unimodal EEG/Eye experts and auxiliary expert loss.
+  model:
+    expert_fusion: false
+    independent_experts: false
+  training:
+    expert_aux_weight: 0.0
+
+P14:
+  name: w/o Class-wise Gate
+  description: Replace learned class-wise softmax expert gate with uniform average over valid experts.
+  model:
+    expert_gate_mode: uniform
+  training: {}
+
+P15:
+  name: w/o EEG (Eye-only)
+  description: True Eye-only unimodal control with no EEG encoders, pathways, or features.
+  model:
+    active_modality: eye
+    expert_fusion: false
+    independent_experts: false
+  training:
+    expert_aux_weight: 0.0
+
+P16:
+  name: w/o Eye (EEG-only)
+  description: True EEG-only unimodal control with no Eye encoders, pathways, or features.
+  model:
+    active_modality: eeg
+    expert_fusion: false
+    independent_experts: false
+  training:
+    expert_aux_weight: 0.0

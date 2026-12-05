@@ -1,0 +1,64 @@
+# Eye4Brain — SEED-V Camera-Ready Configuration
+
+dataset:
+  name: seedv
+  cache_path: data/cache/seedv_de_eye_t8.npz
+  num_classes: 5
+  class_names: [Disgust, Fear, Sad, Neutral, Happy]
+  num_subjects: 16
+  time_steps: 8
+  eeg_views: [de]
+  eye_dims:
+    pupil: 12
+    gaze: 4
+    fixation: 2
+    saccade: 4
+    blink: 11
+
+model:
+  active_modality: both
+  representation_dim: 24
+  quantum_depth: 2
+  dropout: 0.5
+  graph_eeg: true
+  eye_group_encoder: true
+  eye_amplitude_residual: true
+  eye_raw_residual: true
+  temporal_alignment: true
+  temporal_pool: mixer
+  no_quantum_cross: false
+  no_classical_cross: false
+  no_quantum_residual: false
+  fusion_decomposition: shared-private
+  fusion_hidden: 64
+  separate_feature_fusion: true
+  feature_hidden: 64
+  channel_hidden: 16
+  channel_scale_init: 0.1
+  statistics_hidden: 128
+  expert_fusion: true
+  independent_experts: true
+  expert_gate_mode: classwise
+
+normalization:
+  domain_mode: subject-session
+  pool_time: true
+  match_cross_normalization: true
+
+training:
+  epochs: 150
+  warmup_epochs: 10
+  batch_size: 256
+  lr: 1.0e-3
+  quantum_lr: 3.0e-4
+  weight_decay: 0.01
+  grad_clip: 5.0
+  mixup_alpha: 0.2
+  label_smoothing: 0.0
+  expert_aux_weight: 0.2
+  classical_aux_weight: 0.1
+  seeds: [7, 42]
+
+evaluation:
+  protocol: cross_subject         # cross_subject | subject_dependent
+  target_train_fraction: 0.5      # used when protocol == subject_dependent

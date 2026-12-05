@@ -1,0 +1,69 @@
+dataset,protocol,variant_id,name,accuracy_mean,accuracy_sd,macro_f1_mean,macro_f1_sd,balanced_accuracy_mean,balanced_accuracy_sd,delta_acc_pp,delta_acc_ci_low,delta_acc_ci_high,delta_macro_f1_pp,delta_macro_f1_ci_low,delta_macro_f1_ci_high
+SEED-IV,cross_subject,P00,Full Eye4Brain,84.39,4.63,84.3,4.61,84.44,4.55,,,,,,
+SEED-IV,cross_subject,P01,w/o EEG Spatial Graph,83.19,4.31,83.05,4.31,83.12,4.34,1.2,0.52,1.88,1.26,0.57,1.93
+SEED-IV,cross_subject,P02,w/o Eye Group Encoder,83.52,4.13,83.39,4.14,83.47,4.17,0.87,-0.01,1.77,0.91,-0.01,1.84
+SEED-IV,cross_subject,P03,w/o Temporal Alignment,82.88,4.43,82.77,4.43,82.9,4.45,1.51,0.83,2.25,1.53,0.84,2.27
+SEED-IV,cross_subject,P04,w/o Temporal Mixer,82.71,4.66,82.59,4.72,82.69,4.73,1.68,0.77,2.72,1.71,0.75,2.81
+SEED-IV,cross_subject,P05,w/o Quantum Q/K,83.14,4.41,83.03,4.44,83.16,4.52,1.25,0.28,2.23,1.27,0.31,2.26
+SEED-IV,cross_subject,P06,w/o Classical Cross-Attention,82.59,4.56,82.4,4.64,82.49,4.66,1.8,0.8,2.87,1.91,0.87,3.06
+SEED-IV,cross_subject,P07,w/o Quantum Residual,82.98,3.84,82.8,3.94,82.92,4.0,1.41,-0.1,2.85,1.5,-0.02,3.0
+SEED-IV,cross_subject,P08,w/o Shared/Private,82.71,4.13,82.52,4.23,82.66,4.33,1.68,0.59,2.82,1.79,0.64,2.96
+SEED-IV,cross_subject,P09,w/o Token Fusion,82.9,4.57,82.7,4.62,82.9,4.58,1.49,0.41,2.78,1.61,0.48,2.97
+SEED-IV,cross_subject,P10,w/o Raw Fusion,83.89,5.06,83.74,5.02,84.03,4.83,0.5,-0.47,1.55,0.56,-0.41,1.62
+SEED-IV,cross_subject,P11,w/o Channel Residual,83.18,4.6,83.04,4.64,83.21,4.6,1.21,0.51,1.94,1.26,0.52,2.05
+SEED-IV,cross_subject,P12,w/o Statistical Fusion,83.16,4.82,83.04,4.83,83.17,4.82,1.23,0.54,1.93,1.27,0.56,2.0
+SEED-IV,cross_subject,P13,w/o Expert Fusion,83.02,4.37,82.92,4.37,83.03,4.31,1.37,0.78,2.03,1.38,0.78,2.06
+SEED-IV,cross_subject,P14,w/o Class-wise Gate,83.11,4.48,82.89,4.53,83.0,4.54,1.28,0.55,1.99,1.42,0.63,2.2
+SEED-IV,cross_subject,P15,w/o EEG (Eye-only),75.86,7.3,75.86,6.98,76.16,7.06,8.53,5.8,11.59,8.44,5.75,11.37
+SEED-IV,cross_subject,P16,w/o Eye (EEG-only),69.73,9.01,69.34,9.11,69.51,9.23,14.66,11.24,17.85,14.96,11.46,18.22
+SEED-IV,subject_dependent,P00,Full Eye4Brain,89.51,5.0,89.44,4.99,89.58,4.95,,,,,,
+SEED-IV,subject_dependent,P01,w/o EEG Spatial Graph,87.67,5.01,87.54,5.0,87.75,5.07,1.85,1.31,2.37,1.9,1.34,2.43
+SEED-IV,subject_dependent,P02,w/o Eye Group Encoder,87.89,4.55,87.76,4.59,87.85,4.66,1.63,0.64,2.52,1.68,0.73,2.54
+SEED-IV,subject_dependent,P03,w/o Temporal Alignment,88.0,4.21,87.84,4.23,87.99,4.24,1.51,0.6,2.69,1.61,0.65,2.81
+SEED-IV,subject_dependent,P04,w/o Temporal Mixer,87.58,4.67,87.43,4.73,87.57,4.74,1.94,0.89,3.1,2.01,0.94,3.18
+SEED-IV,subject_dependent,P05,w/o Quantum Q/K,87.93,4.31,87.85,4.29,87.96,4.35,1.58,0.79,2.29,1.59,0.8,2.31
+SEED-IV,subject_dependent,P06,w/o Classical Cross-Attention,87.74,4.36,87.53,4.45,87.72,4.34,1.77,0.83,2.74,1.91,0.97,2.88
+SEED-IV,subject_dependent,P07,w/o Quantum Residual,87.26,5.0,87.1,5.01,87.27,4.93,2.25,0.97,3.66,2.34,1.02,3.77
+SEED-IV,subject_dependent,P08,w/o Shared/Private,86.97,4.38,86.81,4.46,87.0,4.52,2.54,1.74,3.39,2.63,1.84,3.46
+SEED-IV,subject_dependent,P09,w/o Token Fusion,87.77,5.41,87.64,5.44,87.8,5.37,1.75,0.75,2.97,1.8,0.75,3.09
+SEED-IV,subject_dependent,P10,w/o Raw Fusion,87.65,5.52,87.53,5.48,87.7,5.48,1.87,1.09,2.77,1.91,1.11,2.81
+SEED-IV,subject_dependent,P11,w/o Channel Residual,87.36,5.11,87.23,5.08,87.45,5.09,2.16,1.4,2.95,2.21,1.4,3.02
+SEED-IV,subject_dependent,P12,w/o Statistical Fusion,87.92,5.37,87.78,5.38,87.88,5.33,1.6,1.13,2.08,1.66,1.19,2.14
+SEED-IV,subject_dependent,P13,w/o Expert Fusion,87.35,5.47,87.21,5.58,87.27,5.63,2.17,1.37,3.02,2.23,1.41,3.14
+SEED-IV,subject_dependent,P14,w/o Class-wise Gate,87.49,5.26,87.38,5.26,87.54,5.25,2.02,1.09,3.06,2.06,1.13,3.08
+SEED-IV,subject_dependent,P15,w/o EEG (Eye-only),79.08,7.06,78.82,7.13,79.3,7.16,10.43,7.89,13.25,10.62,8.01,13.53
+SEED-IV,subject_dependent,P16,w/o Eye (EEG-only),76.21,10.14,75.66,10.34,75.87,10.25,13.3,9.97,16.77,13.78,10.31,17.39
+SEED-V,cross_subject,P00,Full Eye4Brain,85.85,6.95,85.21,7.45,85.37,7.34,,,,,,
+SEED-V,cross_subject,P01,w/o EEG Spatial Graph,82.56,6.83,82.07,7.06,82.41,6.94,3.29,1.68,4.98,3.14,1.36,5.07
+SEED-V,cross_subject,P02,w/o Eye Group Encoder,82.9,7.94,82.35,8.3,82.65,8.17,2.95,1.38,4.51,2.85,1.23,4.55
+SEED-V,cross_subject,P03,w/o Temporal Alignment,82.14,7.31,81.6,7.43,81.94,7.38,3.71,2.4,5.08,3.6,2.21,5.01
+SEED-V,cross_subject,P04,w/o Temporal Mixer,82.57,8.54,82.15,8.74,82.36,8.72,3.28,1.58,4.95,3.06,1.44,4.69
+SEED-V,cross_subject,P05,w/o Quantum Q/K,82.81,7.18,82.33,7.28,82.66,7.19,3.04,1.84,4.18,2.87,1.72,4.03
+SEED-V,cross_subject,P06,w/o Classical Cross-Attention,83.4,8.67,82.81,8.96,83.0,9.0,2.45,0.7,4.2,2.4,0.77,4.04
+SEED-V,cross_subject,P07,w/o Quantum Residual,81.85,7.73,81.23,8.3,81.68,8.2,4.0,2.54,5.49,3.97,2.36,5.6
+SEED-V,cross_subject,P08,w/o Shared/Private,81.78,7.54,81.53,7.42,81.83,7.53,4.07,2.4,5.58,3.68,2.13,5.11
+SEED-V,cross_subject,P09,w/o Token Fusion,81.26,7.86,80.81,8.18,81.1,8.1,4.59,3.3,5.95,4.4,3.11,5.8
+SEED-V,cross_subject,P10,w/o Raw Fusion,83.5,9.67,82.9,10.16,83.16,10.03,2.35,0.33,4.45,2.3,0.31,4.37
+SEED-V,cross_subject,P11,w/o Channel Residual,82.67,7.68,82.1,7.95,82.33,7.92,3.18,2.1,4.2,3.11,2.02,4.14
+SEED-V,cross_subject,P12,w/o Statistical Fusion,82.37,7.63,82.04,7.53,82.08,7.92,3.48,1.94,5.12,3.17,1.7,4.73
+SEED-V,cross_subject,P13,w/o Expert Fusion,81.91,7.42,81.32,7.8,81.67,7.54,3.94,2.59,5.37,3.89,2.46,5.47
+SEED-V,cross_subject,P14,w/o Class-wise Gate,82.04,7.86,81.38,8.21,81.69,8.07,3.81,2.31,5.46,3.82,2.15,5.69
+SEED-V,cross_subject,P15,w/o EEG (Eye-only),77.69,10.09,77.18,9.9,77.44,10.0,8.16,5.34,11.28,8.03,5.33,11.03
+SEED-V,cross_subject,P16,w/o Eye (EEG-only),64.13,11.7,63.19,11.75,64.06,11.9,21.72,18.0,25.77,22.02,18.14,26.24
+SEED-V,subject_dependent,P00,Full Eye4Brain,88.64,7.34,87.95,7.98,88.18,7.74,,,,,,
+SEED-V,subject_dependent,P01,w/o EEG Spatial Graph,84.76,7.19,84.16,7.42,84.74,7.54,3.87,2.45,5.32,3.8,2.18,5.45
+SEED-V,subject_dependent,P02,w/o Eye Group Encoder,84.91,8.21,84.34,8.44,84.41,8.4,3.73,2.37,5.12,3.61,2.2,5.11
+SEED-V,subject_dependent,P03,w/o Temporal Alignment,84.9,8.08,84.34,8.33,84.76,8.1,3.74,2.08,5.48,3.62,1.93,5.32
+SEED-V,subject_dependent,P04,w/o Temporal Mixer,85.07,9.33,84.14,9.81,84.69,9.23,3.57,1.76,5.49,3.81,2.15,5.6
+SEED-V,subject_dependent,P05,w/o Quantum Q/K,84.4,8.86,83.63,9.24,84.05,8.97,4.23,2.64,5.8,4.32,2.77,5.83
+SEED-V,subject_dependent,P06,w/o Classical Cross-Attention,84.36,9.29,83.39,9.72,83.91,9.32,4.28,2.48,5.98,4.56,2.62,6.39
+SEED-V,subject_dependent,P07,w/o Quantum Residual,84.2,8.95,83.56,9.45,84.08,8.63,4.44,2.76,6.28,4.39,2.76,6.23
+SEED-V,subject_dependent,P08,w/o Shared/Private,84.08,9.17,83.5,9.15,83.85,8.97,4.56,3.12,5.97,4.46,3.1,5.8
+SEED-V,subject_dependent,P09,w/o Token Fusion,84.67,8.66,84.09,9.0,84.53,8.7,3.96,2.16,5.9,3.87,2.17,5.6
+SEED-V,subject_dependent,P10,w/o Raw Fusion,84.97,9.13,83.96,9.89,84.51,9.5,3.67,2.0,5.35,4.0,2.22,5.71
+SEED-V,subject_dependent,P11,w/o Channel Residual,85.13,7.96,84.55,8.13,84.81,8.18,3.51,2.29,4.83,3.4,2.24,4.54
+SEED-V,subject_dependent,P12,w/o Statistical Fusion,85.05,7.59,84.27,7.65,84.72,7.7,3.58,2.05,5.13,3.68,1.97,5.42
+SEED-V,subject_dependent,P13,w/o Expert Fusion,84.94,8.22,84.37,8.52,84.82,8.37,3.69,2.31,5.01,3.58,2.09,4.97
+SEED-V,subject_dependent,P14,w/o Class-wise Gate,84.04,8.58,83.11,9.21,83.6,8.73,4.59,2.88,6.26,4.84,3.02,6.61
+SEED-V,subject_dependent,P15,w/o EEG (Eye-only),80.11,9.79,78.57,10.66,79.65,10.36,8.52,6.07,11.23,9.39,6.55,12.55
+SEED-V,subject_dependent,P16,w/o Eye (EEG-only),69.6,11.28,68.29,11.69,69.64,10.99,19.04,14.77,23.59,19.66,15.16,24.46

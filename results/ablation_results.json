@@ -1,0 +1,1557 @@
+{
+  "model": "Eye4Brain",
+  "protocol_note": "All 17 variants (Full Eye4Brain P00 and 16 Leave-One-Component-Out ablations P01\u2013P16) were trained and evaluated under the identical full 150-epoch protocol, cross-validation folds, trial splits, hyperparameters, and random seeds (7 and 42). Paired deltas (\u0394 = Full Eye4Brain \u2212 Ablation, in percentage points) report subject-level seed-averaged differences with 10,000-resample bootstrap 95% confidence intervals.",
+  "catalog": [
+    {
+      "variant_id": "P00",
+      "name": "Full Eye4Brain",
+      "definition": "Complete Eye4Brain architecture (all multimodal, temporal, quantum, and expert pathways)"
+    },
+    {
+      "variant_id": "P01",
+      "name": "w/o EEG Spatial Graph",
+      "definition": "Fixed regional pooling; all other pathways retained"
+    },
+    {
+      "variant_id": "P02",
+      "name": "w/o Eye Group Encoder",
+      "definition": "One flat Eye projector replicated into five token slots; amplitude/raw residuals retained"
+    },
+    {
+      "variant_id": "P03",
+      "name": "w/o Temporal Alignment",
+      "definition": "Skip lag alignment"
+    },
+    {
+      "variant_id": "P04",
+      "name": "w/o Temporal Mixer",
+      "definition": "Masked temporal mean"
+    },
+    {
+      "variant_id": "P05",
+      "name": "w/o Quantum Q/K",
+      "definition": "Skip Q/K circuit and compression/expansion; classical attention retained"
+    },
+    {
+      "variant_id": "P06",
+      "name": "w/o Classical Cross-Attention",
+      "definition": "Quantum token interaction retained"
+    },
+    {
+      "variant_id": "P07",
+      "name": "w/o Quantum Residual",
+      "definition": "Classical latent forwarded directly to final head"
+    },
+    {
+      "variant_id": "P08",
+      "name": "w/o Shared/Private",
+      "definition": "Concat EEG/Eye means -> 48-to-16 MLP; quantum residual retained"
+    },
+    {
+      "variant_id": "P09",
+      "name": "w/o Token Fusion",
+      "definition": "No flattened-token latent bypass"
+    },
+    {
+      "variant_id": "P10",
+      "name": "w/o Raw Fusion",
+      "definition": "Disable both separate and fallback raw fusion"
+    },
+    {
+      "variant_id": "P11",
+      "name": "w/o Channel Residual",
+      "definition": "No EEG channel bypass"
+    },
+    {
+      "variant_id": "P12",
+      "name": "w/o Statistical Fusion",
+      "definition": "No mean/std logits bypass"
+    },
+    {
+      "variant_id": "P13",
+      "name": "w/o Expert Fusion",
+      "definition": "Multimodal classifier only; expert auxiliary weight zero"
+    },
+    {
+      "variant_id": "P14",
+      "name": "w/o Class-wise Gate",
+      "definition": "Uniform mean over valid experts; expert supervision retained"
+    },
+    {
+      "variant_id": "P15",
+      "name": "w/o EEG (Eye-only)",
+      "definition": "True Eye-only encoder, temporal, raw/statistical and classifier paths"
+    },
+    {
+      "variant_id": "P16",
+      "name": "w/o Eye (EEG-only)",
+      "definition": "True EEG-only encoder, temporal, channel/raw/statistical and classifier paths"
+    }
+  ],
+  "results": [
+    {
+      "variant_id": "P00",
+      "name": "Full Eye4Brain",
+      "dataset": "SEED-IV",
+      "protocol": "cross_subject",
+      "accuracy_mean": 84.39,
+      "accuracy_sd": 4.63,
+      "macro_f1_mean": 84.3,
+      "macro_f1_sd": 4.61,
+      "balanced_accuracy_mean": 84.44,
+      "balanced_accuracy_sd": 4.55,
+      "delta_acc_pp": null,
+      "delta_macro_f1_pp": null
+    },
+    {
+      "variant_id": "P01",
+      "name": "w/o EEG Spatial Graph",
+      "dataset": "SEED-IV",
+      "protocol": "cross_subject",
+      "accuracy_mean": 83.19,
+      "accuracy_sd": 4.31,
+      "macro_f1_mean": 83.05,
+      "macro_f1_sd": 4.31,
+      "balanced_accuracy_mean": 83.12,
+      "balanced_accuracy_sd": 4.34,
+      "delta_acc_pp": {
+        "delta": 1.2,
+        "ci_low": 0.52,
+        "ci_high": 1.88
+      },
+      "delta_macro_f1_pp": {
+        "delta": 1.26,
+        "ci_low": 0.57,
+        "ci_high": 1.93
+      }
+    },
+    {
+      "variant_id": "P02",
+      "name": "w/o Eye Group Encoder",
+      "dataset": "SEED-IV",
+      "protocol": "cross_subject",
+      "accuracy_mean": 83.52,
+      "accuracy_sd": 4.13,
+      "macro_f1_mean": 83.39,
+      "macro_f1_sd": 4.14,
+      "balanced_accuracy_mean": 83.47,
+      "balanced_accuracy_sd": 4.17,
+      "delta_acc_pp": {
+        "delta": 0.87,
+        "ci_low": -0.01,
+        "ci_high": 1.77
+      },
+      "delta_macro_f1_pp": {
+        "delta": 0.91,
+        "ci_low": -0.01,
+        "ci_high": 1.84
+      }
+    },
+    {
+      "variant_id": "P03",
+      "name": "w/o Temporal Alignment",
+      "dataset": "SEED-IV",
+      "protocol": "cross_subject",
+      "accuracy_mean": 82.88,
+      "accuracy_sd": 4.43,
+      "macro_f1_mean": 82.77,
+      "macro_f1_sd": 4.43,
+      "balanced_accuracy_mean": 82.9,
+      "balanced_accuracy_sd": 4.45,
+      "delta_acc_pp": {
+        "delta": 1.51,
+        "ci_low": 0.83,
+        "ci_high": 2.25
+      },
+      "delta_macro_f1_pp": {
+        "delta": 1.53,
+        "ci_low": 0.84,
+        "ci_high": 2.27
+      }
+    },
+    {
+      "variant_id": "P04",
+      "name": "w/o Temporal Mixer",
+      "dataset": "SEED-IV",
+      "protocol": "cross_subject",
+      "accuracy_mean": 82.71,
+      "accuracy_sd": 4.66,
+      "macro_f1_mean": 82.59,
+      "macro_f1_sd": 4.72,
+      "balanced_accuracy_mean": 82.69,
+      "balanced_accuracy_sd": 4.73,
+      "delta_acc_pp": {
+        "delta": 1.68,
+        "ci_low": 0.77,
+        "ci_high": 2.72
+      },
+      "delta_macro_f1_pp": {
+        "delta": 1.71,
+        "ci_low": 0.75,
+        "ci_high": 2.81
+      }
+    },
+    {
+      "variant_id": "P05",
+      "name": "w/o Quantum Q/K",
+      "dataset": "SEED-IV",
+      "protocol": "cross_subject",
+      "accuracy_mean": 83.14,
+      "accuracy_sd": 4.41,
+      "macro_f1_mean": 83.03,
+      "macro_f1_sd": 4.44,
+      "balanced_accuracy_mean": 83.16,
+      "balanced_accuracy_sd": 4.52,
+      "delta_acc_pp": {
+        "delta": 1.25,
+        "ci_low": 0.28,
+        "ci_high": 2.23
+      },
+      "delta_macro_f1_pp": {
+        "delta": 1.27,
+        "ci_low": 0.31,
+        "ci_high": 2.26
+      }
+    },
+    {
+      "variant_id": "P06",
+      "name": "w/o Classical Cross-Attention",
+      "dataset": "SEED-IV",
+      "protocol": "cross_subject",
+      "accuracy_mean": 82.59,
+      "accuracy_sd": 4.56,
+      "macro_f1_mean": 82.4,
+      "macro_f1_sd": 4.64,
+      "balanced_accuracy_mean": 82.49,
+      "balanced_accuracy_sd": 4.66,
+      "delta_acc_pp": {
+        "delta": 1.8,
+        "ci_low": 0.8,
+        "ci_high": 2.87
+      },
+      "delta_macro_f1_pp": {
+        "delta": 1.91,
+        "ci_low": 0.87,
+        "ci_high": 3.06
+      }
+    },
+    {
+      "variant_id": "P07",
+      "name": "w/o Quantum Residual",
+      "dataset": "SEED-IV",
+      "protocol": "cross_subject",
+      "accuracy_mean": 82.98,
+      "accuracy_sd": 3.84,
+      "macro_f1_mean": 82.8,
+      "macro_f1_sd": 3.94,
+      "balanced_accuracy_mean": 82.92,
+      "balanced_accuracy_sd": 4.0,
+      "delta_acc_pp": {
+        "delta": 1.41,
+        "ci_low": -0.1,
+        "ci_high": 2.85
+      },
+      "delta_macro_f1_pp": {
+        "delta": 1.5,
+        "ci_low": -0.02,
+        "ci_high": 3.0
+      }
+    },
+    {
+      "variant_id": "P08",
+      "name": "w/o Shared/Private",
+      "dataset": "SEED-IV",
+      "protocol": "cross_subject",
+      "accuracy_mean": 82.71,
+      "accuracy_sd": 4.13,
+      "macro_f1_mean": 82.52,
+      "macro_f1_sd": 4.23,
+      "balanced_accuracy_mean": 82.66,
+      "balanced_accuracy_sd": 4.33,
+      "delta_acc_pp": {
+        "delta": 1.68,
+        "ci_low": 0.59,
+        "ci_high": 2.82
+      },
+      "delta_macro_f1_pp": {
+        "delta": 1.79,
+        "ci_low": 0.64,
+        "ci_high": 2.96
+      }
+    },
+    {
+      "variant_id": "P09",
+      "name": "w/o Token Fusion",
+      "dataset": "SEED-IV",
+      "protocol": "cross_subject",
+      "accuracy_mean": 82.9,
+      "accuracy_sd": 4.57,
+      "macro_f1_mean": 82.7,
+      "macro_f1_sd": 4.62,
+      "balanced_accuracy_mean": 82.9,
+      "balanced_accuracy_sd": 4.58,
+      "delta_acc_pp": {
+        "delta": 1.49,
+        "ci_low": 0.41,
+        "ci_high": 2.78
+      },
+      "delta_macro_f1_pp": {
+        "delta": 1.61,
+        "ci_low": 0.48,
+        "ci_high": 2.97
+      }
+    },
+    {
+      "variant_id": "P10",
+      "name": "w/o Raw Fusion",
+      "dataset": "SEED-IV",
+      "protocol": "cross_subject",
+      "accuracy_mean": 83.89,
+      "accuracy_sd": 5.06,
+      "macro_f1_mean": 83.74,
+      "macro_f1_sd": 5.02,
+      "balanced_accuracy_mean": 84.03,
+      "balanced_accuracy_sd": 4.83,
+      "delta_acc_pp": {
+        "delta": 0.5,
+        "ci_low": -0.47,
+        "ci_high": 1.55
+      },
+      "delta_macro_f1_pp": {
+        "delta": 0.56,
+        "ci_low": -0.41,
+        "ci_high": 1.62
+      }
+    },
+    {
+      "variant_id": "P11",
+      "name": "w/o Channel Residual",
+      "dataset": "SEED-IV",
+      "protocol": "cross_subject",
+      "accuracy_mean": 83.18,
+      "accuracy_sd": 4.6,
+      "macro_f1_mean": 83.04,
+      "macro_f1_sd": 4.64,
+      "balanced_accuracy_mean": 83.21,
+      "balanced_accuracy_sd": 4.6,
+      "delta_acc_pp": {
+        "delta": 1.21,
+        "ci_low": 0.51,
+        "ci_high": 1.94
+      },
+      "delta_macro_f1_pp": {
+        "delta": 1.26,
+        "ci_low": 0.52,
+        "ci_high": 2.05
+      }
+    },
+    {
+      "variant_id": "P12",
+      "name": "w/o Statistical Fusion",
+      "dataset": "SEED-IV",
+      "protocol": "cross_subject",
+      "accuracy_mean": 83.16,
+      "accuracy_sd": 4.82,
+      "macro_f1_mean": 83.04,
+      "macro_f1_sd": 4.83,
+      "balanced_accuracy_mean": 83.17,
+      "balanced_accuracy_sd": 4.82,
+      "delta_acc_pp": {
+        "delta": 1.23,
+        "ci_low": 0.54,
+        "ci_high": 1.93
+      },
+      "delta_macro_f1_pp": {
+        "delta": 1.27,
+        "ci_low": 0.56,
+        "ci_high": 2.0
+      }
+    },
+    {
+      "variant_id": "P13",
+      "name": "w/o Expert Fusion",
+      "dataset": "SEED-IV",
+      "protocol": "cross_subject",
+      "accuracy_mean": 83.02,
+      "accuracy_sd": 4.37,
+      "macro_f1_mean": 82.92,
+      "macro_f1_sd": 4.37,
+      "balanced_accuracy_mean": 83.03,
+      "balanced_accuracy_sd": 4.31,
+      "delta_acc_pp": {
+        "delta": 1.37,
+        "ci_low": 0.78,
+        "ci_high": 2.03
+      },
+      "delta_macro_f1_pp": {
+        "delta": 1.38,
+        "ci_low": 0.78,
+        "ci_high": 2.06
+      }
+    },
+    {
+      "variant_id": "P14",
+      "name": "w/o Class-wise Gate",
+      "dataset": "SEED-IV",
+      "protocol": "cross_subject",
+      "accuracy_mean": 83.11,
+      "accuracy_sd": 4.48,
+      "macro_f1_mean": 82.89,
+      "macro_f1_sd": 4.53,
+      "balanced_accuracy_mean": 83.0,
+      "balanced_accuracy_sd": 4.54,
+      "delta_acc_pp": {
+        "delta": 1.28,
+        "ci_low": 0.55,
+        "ci_high": 1.99
+      },
+      "delta_macro_f1_pp": {
+        "delta": 1.42,
+        "ci_low": 0.63,
+        "ci_high": 2.2
+      }
+    },
+    {
+      "variant_id": "P15",
+      "name": "w/o EEG (Eye-only)",
+      "dataset": "SEED-IV",
+      "protocol": "cross_subject",
+      "accuracy_mean": 75.86,
+      "accuracy_sd": 7.3,
+      "macro_f1_mean": 75.86,
+      "macro_f1_sd": 6.98,
+      "balanced_accuracy_mean": 76.16,
+      "balanced_accuracy_sd": 7.06,
+      "delta_acc_pp": {
+        "delta": 8.53,
+        "ci_low": 5.8,
+        "ci_high": 11.59
+      },
+      "delta_macro_f1_pp": {
+        "delta": 8.44,
+        "ci_low": 5.75,
+        "ci_high": 11.37
+      }
+    },
+    {
+      "variant_id": "P16",
+      "name": "w/o Eye (EEG-only)",
+      "dataset": "SEED-IV",
+      "protocol": "cross_subject",
+      "accuracy_mean": 69.73,
+      "accuracy_sd": 9.01,
+      "macro_f1_mean": 69.34,
+      "macro_f1_sd": 9.11,
+      "balanced_accuracy_mean": 69.51,
+      "balanced_accuracy_sd": 9.23,
+      "delta_acc_pp": {
+        "delta": 14.66,
+        "ci_low": 11.24,
+        "ci_high": 17.85
+      },
+      "delta_macro_f1_pp": {
+        "delta": 14.96,
+        "ci_low": 11.46,
+        "ci_high": 18.22
+      }
+    },
+    {
+      "variant_id": "P00",
+      "name": "Full Eye4Brain",
+      "dataset": "SEED-IV",
+      "protocol": "subject_dependent",
+      "accuracy_mean": 89.51,
+      "accuracy_sd": 5.0,
+      "macro_f1_mean": 89.44,
+      "macro_f1_sd": 4.99,
+      "balanced_accuracy_mean": 89.58,
+      "balanced_accuracy_sd": 4.95,
+      "delta_acc_pp": null,
+      "delta_macro_f1_pp": null
+    },
+    {
+      "variant_id": "P01",
+      "name": "w/o EEG Spatial Graph",
+      "dataset": "SEED-IV",
+      "protocol": "subject_dependent",
+      "accuracy_mean": 87.67,
+      "accuracy_sd": 5.01,
+      "macro_f1_mean": 87.54,
+      "macro_f1_sd": 5.0,
+      "balanced_accuracy_mean": 87.75,
+      "balanced_accuracy_sd": 5.07,
+      "delta_acc_pp": {
+        "delta": 1.85,
+        "ci_low": 1.31,
+        "ci_high": 2.37
+      },
+      "delta_macro_f1_pp": {
+        "delta": 1.9,
+        "ci_low": 1.34,
+        "ci_high": 2.43
+      }
+    },
+    {
+      "variant_id": "P02",
+      "name": "w/o Eye Group Encoder",
+      "dataset": "SEED-IV",
+      "protocol": "subject_dependent",
+      "accuracy_mean": 87.89,
+      "accuracy_sd": 4.55,
+      "macro_f1_mean": 87.76,
+      "macro_f1_sd": 4.59,
+      "balanced_accuracy_mean": 87.85,
+      "balanced_accuracy_sd": 4.66,
+      "delta_acc_pp": {
+        "delta": 1.63,
+        "ci_low": 0.64,
+        "ci_high": 2.52
+      },
+      "delta_macro_f1_pp": {
+        "delta": 1.68,
+        "ci_low": 0.73,
+        "ci_high": 2.54
+      }
+    },
+    {
+      "variant_id": "P03",
+      "name": "w/o Temporal Alignment",
+      "dataset": "SEED-IV",
+      "protocol": "subject_dependent",
+      "accuracy_mean": 88.0,
+      "accuracy_sd": 4.21,
+      "macro_f1_mean": 87.84,
+      "macro_f1_sd": 4.23,
+      "balanced_accuracy_mean": 87.99,
+      "balanced_accuracy_sd": 4.24,
+      "delta_acc_pp": {
+        "delta": 1.51,
+        "ci_low": 0.6,
+        "ci_high": 2.69
+      },
+      "delta_macro_f1_pp": {
+        "delta": 1.61,
+        "ci_low": 0.65,
+        "ci_high": 2.81
+      }
+    },
+    {
+      "variant_id": "P04",
+      "name": "w/o Temporal Mixer",
+      "dataset": "SEED-IV",
+      "protocol": "subject_dependent",
+      "accuracy_mean": 87.58,
+      "accuracy_sd": 4.67,
+      "macro_f1_mean": 87.43,
+      "macro_f1_sd": 4.73,
+      "balanced_accuracy_mean": 87.57,
+      "balanced_accuracy_sd": 4.74,
+      "delta_acc_pp": {
+        "delta": 1.94,
+        "ci_low": 0.89,
+        "ci_high": 3.1
+      },
+      "delta_macro_f1_pp": {
+        "delta": 2.01,
+        "ci_low": 0.94,
+        "ci_high": 3.18
+      }
+    },
+    {
+      "variant_id": "P05",
+      "name": "w/o Quantum Q/K",
+      "dataset": "SEED-IV",
+      "protocol": "subject_dependent",
+      "accuracy_mean": 87.93,
+      "accuracy_sd": 4.31,
+      "macro_f1_mean": 87.85,
+      "macro_f1_sd": 4.29,
+      "balanced_accuracy_mean": 87.96,
+      "balanced_accuracy_sd": 4.35,
+      "delta_acc_pp": {
+        "delta": 1.58,
+        "ci_low": 0.79,
+        "ci_high": 2.29
+      },
+      "delta_macro_f1_pp": {
+        "delta": 1.59,
+        "ci_low": 0.8,
+        "ci_high": 2.31
+      }
+    },
+    {
+      "variant_id": "P06",
+      "name": "w/o Classical Cross-Attention",
+      "dataset": "SEED-IV",
+      "protocol": "subject_dependent",
+      "accuracy_mean": 87.74,
+      "accuracy_sd": 4.36,
+      "macro_f1_mean": 87.53,
+      "macro_f1_sd": 4.45,
+      "balanced_accuracy_mean": 87.72,
+      "balanced_accuracy_sd": 4.34,
+      "delta_acc_pp": {
+        "delta": 1.77,
+        "ci_low": 0.83,
+        "ci_high": 2.74
+      },
+      "delta_macro_f1_pp": {
+        "delta": 1.91,
+        "ci_low": 0.97,
+        "ci_high": 2.88
+      }
+    },
+    {
+      "variant_id": "P07",
+      "name": "w/o Quantum Residual",
+      "dataset": "SEED-IV",
+      "protocol": "subject_dependent",
+      "accuracy_mean": 87.26,
+      "accuracy_sd": 5.0,
+      "macro_f1_mean": 87.1,
+      "macro_f1_sd": 5.01,
+      "balanced_accuracy_mean": 87.27,
+      "balanced_accuracy_sd": 4.93,
+      "delta_acc_pp": {
+        "delta": 2.25,
+        "ci_low": 0.97,
+        "ci_high": 3.66
+      },
+      "delta_macro_f1_pp": {
+        "delta": 2.34,
+        "ci_low": 1.02,
+        "ci_high": 3.77
+      }
+    },
+    {
+      "variant_id": "P08",
+      "name": "w/o Shared/Private",
+      "dataset": "SEED-IV",
+      "protocol": "subject_dependent",
+      "accuracy_mean": 86.97,
+      "accuracy_sd": 4.38,
+      "macro_f1_mean": 86.81,
+      "macro_f1_sd": 4.46,
+      "balanced_accuracy_mean": 87.0,
+      "balanced_accuracy_sd": 4.52,
+      "delta_acc_pp": {
+        "delta": 2.54,
+        "ci_low": 1.74,
+        "ci_high": 3.39
+      },
+      "delta_macro_f1_pp": {
+        "delta": 2.63,
+        "ci_low": 1.84,
+        "ci_high": 3.46
+      }
+    },
+    {
+      "variant_id": "P09",
+      "name": "w/o Token Fusion",
+      "dataset": "SEED-IV",
+      "protocol": "subject_dependent",
+      "accuracy_mean": 87.77,
+      "accuracy_sd": 5.41,
+      "macro_f1_mean": 87.64,
+      "macro_f1_sd": 5.44,
+      "balanced_accuracy_mean": 87.8,
+      "balanced_accuracy_sd": 5.37,
+      "delta_acc_pp": {
+        "delta": 1.75,
+        "ci_low": 0.75,
+        "ci_high": 2.97
+      },
+      "delta_macro_f1_pp": {
+        "delta": 1.8,
+        "ci_low": 0.75,
+        "ci_high": 3.09
+      }
+    },
+    {
+      "variant_id": "P10",
+      "name": "w/o Raw Fusion",
+      "dataset": "SEED-IV",
+      "protocol": "subject_dependent",
+      "accuracy_mean": 87.65,
+      "accuracy_sd": 5.52,
+      "macro_f1_mean": 87.53,
+      "macro_f1_sd": 5.48,
+      "balanced_accuracy_mean": 87.7,
+      "balanced_accuracy_sd": 5.48,
+      "delta_acc_pp": {
+        "delta": 1.87,
+        "ci_low": 1.09,
+        "ci_high": 2.77
+      },
+      "delta_macro_f1_pp": {
+        "delta": 1.91,
+        "ci_low": 1.11,
+        "ci_high": 2.81
+      }
+    },
+    {
+      "variant_id": "P11",
+      "name": "w/o Channel Residual",
+      "dataset": "SEED-IV",
+      "protocol": "subject_dependent",
+      "accuracy_mean": 87.36,
+      "accuracy_sd": 5.11,
+      "macro_f1_mean": 87.23,
+      "macro_f1_sd": 5.08,
+      "balanced_accuracy_mean": 87.45,
+      "balanced_accuracy_sd": 5.09,
+      "delta_acc_pp": {
+        "delta": 2.16,
+        "ci_low": 1.4,
+        "ci_high": 2.95
+      },
+      "delta_macro_f1_pp": {
+        "delta": 2.21,
+        "ci_low": 1.4,
+        "ci_high": 3.02
+      }
+    },
+    {
+      "variant_id": "P12",
+      "name": "w/o Statistical Fusion",
+      "dataset": "SEED-IV",
+      "protocol": "subject_dependent",
+      "accuracy_mean": 87.92,
+      "accuracy_sd": 5.37,
+      "macro_f1_mean": 87.78,
+      "macro_f1_sd": 5.38,
+      "balanced_accuracy_mean": 87.88,
+      "balanced_accuracy_sd": 5.33,
+      "delta_acc_pp": {
+        "delta": 1.6,
+        "ci_low": 1.13,
+        "ci_high": 2.08
+      },
+      "delta_macro_f1_pp": {
+        "delta": 1.66,
+        "ci_low": 1.19,
+        "ci_high": 2.14
+      }
+    },
+    {
+      "variant_id": "P13",
+      "name": "w/o Expert Fusion",
+      "dataset": "SEED-IV",
+      "protocol": "subject_dependent",
+      "accuracy_mean": 87.35,
+      "accuracy_sd": 5.47,
+      "macro_f1_mean": 87.21,
+      "macro_f1_sd": 5.58,
+      "balanced_accuracy_mean": 87.27,
+      "balanced_accuracy_sd": 5.63,
+      "delta_acc_pp": {
+        "delta": 2.17,
+        "ci_low": 1.37,
+        "ci_high": 3.02
+      },
+      "delta_macro_f1_pp": {
+        "delta": 2.23,
+        "ci_low": 1.41,
+        "ci_high": 3.14
+      }
+    },
+    {
+      "variant_id": "P14",
+      "name": "w/o Class-wise Gate",
+      "dataset": "SEED-IV",
+      "protocol": "subject_dependent",
+      "accuracy_mean": 87.49,
+      "accuracy_sd": 5.26,
+      "macro_f1_mean": 87.38,
+      "macro_f1_sd": 5.26,
+      "balanced_accuracy_mean": 87.54,
+      "balanced_accuracy_sd": 5.25,
+      "delta_acc_pp": {
+        "delta": 2.02,
+        "ci_low": 1.09,
+        "ci_high": 3.06
+      },
+      "delta_macro_f1_pp": {
+        "delta": 2.06,
+        "ci_low": 1.13,
+        "ci_high": 3.08
+      }
+    },
+    {
+      "variant_id": "P15",
+      "name": "w/o EEG (Eye-only)",
+      "dataset": "SEED-IV",
+      "protocol": "subject_dependent",
+      "accuracy_mean": 79.08,
+      "accuracy_sd": 7.06,
+      "macro_f1_mean": 78.82,
+      "macro_f1_sd": 7.13,
+      "balanced_accuracy_mean": 79.3,
+      "balanced_accuracy_sd": 7.16,
+      "delta_acc_pp": {
+        "delta": 10.43,
+        "ci_low": 7.89,
+        "ci_high": 13.25
+      },
+      "delta_macro_f1_pp": {
+        "delta": 10.62,
+        "ci_low": 8.01,
+        "ci_high": 13.53
+      }
+    },
+    {
+      "variant_id": "P16",
+      "name": "w/o Eye (EEG-only)",
+      "dataset": "SEED-IV",
+      "protocol": "subject_dependent",
+      "accuracy_mean": 76.21,
+      "accuracy_sd": 10.14,
+      "macro_f1_mean": 75.66,
+      "macro_f1_sd": 10.34,
+      "balanced_accuracy_mean": 75.87,
+      "balanced_accuracy_sd": 10.25,
+      "delta_acc_pp": {
+        "delta": 13.3,
+        "ci_low": 9.97,
+        "ci_high": 16.77
+      },
+      "delta_macro_f1_pp": {
+        "delta": 13.78,
+        "ci_low": 10.31,
+        "ci_high": 17.39
+      }
+    },
+    {
+      "variant_id": "P00",
+      "name": "Full Eye4Brain",
+      "dataset": "SEED-V",
+      "protocol": "cross_subject",
+      "accuracy_mean": 85.85,
+      "accuracy_sd": 6.95,
+      "macro_f1_mean": 85.21,
+      "macro_f1_sd": 7.45,
+      "balanced_accuracy_mean": 85.37,
+      "balanced_accuracy_sd": 7.34,
+      "delta_acc_pp": null,
+      "delta_macro_f1_pp": null
+    },
+    {
+      "variant_id": "P01",
+      "name": "w/o EEG Spatial Graph",
+      "dataset": "SEED-V",
+      "protocol": "cross_subject",
+      "accuracy_mean": 82.56,
+      "accuracy_sd": 6.83,
+      "macro_f1_mean": 82.07,
+      "macro_f1_sd": 7.06,
+      "balanced_accuracy_mean": 82.41,
+      "balanced_accuracy_sd": 6.94,
+      "delta_acc_pp": {
+        "delta": 3.29,
+        "ci_low": 1.68,
+        "ci_high": 4.98
+      },
+      "delta_macro_f1_pp": {
+        "delta": 3.14,
+        "ci_low": 1.36,
+        "ci_high": 5.07
+      }
+    },
+    {
+      "variant_id": "P02",
+      "name": "w/o Eye Group Encoder",
+      "dataset": "SEED-V",
+      "protocol": "cross_subject",
+      "accuracy_mean": 82.9,
+      "accuracy_sd": 7.94,
+      "macro_f1_mean": 82.35,
+      "macro_f1_sd": 8.3,
+      "balanced_accuracy_mean": 82.65,
+      "balanced_accuracy_sd": 8.17,
+      "delta_acc_pp": {
+        "delta": 2.95,
+        "ci_low": 1.38,
+        "ci_high": 4.51
+      },
+      "delta_macro_f1_pp": {
+        "delta": 2.85,
+        "ci_low": 1.23,
+        "ci_high": 4.55
+      }
+    },
+    {
+      "variant_id": "P03",
+      "name": "w/o Temporal Alignment",
+      "dataset": "SEED-V",
+      "protocol": "cross_subject",
+      "accuracy_mean": 82.14,
+      "accuracy_sd": 7.31,
+      "macro_f1_mean": 81.6,
+      "macro_f1_sd": 7.43,
+      "balanced_accuracy_mean": 81.94,
+      "balanced_accuracy_sd": 7.38,
+      "delta_acc_pp": {
+        "delta": 3.71,
+        "ci_low": 2.4,
+        "ci_high": 5.08
+      },
+      "delta_macro_f1_pp": {
+        "delta": 3.6,
+        "ci_low": 2.21,
+        "ci_high": 5.01
+      }
+    },
+    {
+      "variant_id": "P04",
+      "name": "w/o Temporal Mixer",
+      "dataset": "SEED-V",
+      "protocol": "cross_subject",
+      "accuracy_mean": 82.57,
+      "accuracy_sd": 8.54,
+      "macro_f1_mean": 82.15,
+      "macro_f1_sd": 8.74,
+      "balanced_accuracy_mean": 82.36,
+      "balanced_accuracy_sd": 8.72,
+      "delta_acc_pp": {
+        "delta": 3.28,
+        "ci_low": 1.58,
+        "ci_high": 4.95
+      },
+      "delta_macro_f1_pp": {
+        "delta": 3.06,
+        "ci_low": 1.44,
+        "ci_high": 4.69
+      }
+    },
+    {
+      "variant_id": "P05",
+      "name": "w/o Quantum Q/K",
+      "dataset": "SEED-V",
+      "protocol": "cross_subject",
+      "accuracy_mean": 82.81,
+      "accuracy_sd": 7.18,
+      "macro_f1_mean": 82.33,
+      "macro_f1_sd": 7.28,
+      "balanced_accuracy_mean": 82.66,
+      "balanced_accuracy_sd": 7.19,
+      "delta_acc_pp": {
+        "delta": 3.04,
+        "ci_low": 1.84,
+        "ci_high": 4.18
+      },
+      "delta_macro_f1_pp": {
+        "delta": 2.87,
+        "ci_low": 1.72,
+        "ci_high": 4.03
+      }
+    },
+    {
+      "variant_id": "P06",
+      "name": "w/o Classical Cross-Attention",
+      "dataset": "SEED-V",
+      "protocol": "cross_subject",
+      "accuracy_mean": 83.4,
+      "accuracy_sd": 8.67,
+      "macro_f1_mean": 82.81,
+      "macro_f1_sd": 8.96,
+      "balanced_accuracy_mean": 83.0,
+      "balanced_accuracy_sd": 9.0,
+      "delta_acc_pp": {
+        "delta": 2.45,
+        "ci_low": 0.7,
+        "ci_high": 4.2
+      },
+      "delta_macro_f1_pp": {
+        "delta": 2.4,
+        "ci_low": 0.77,
+        "ci_high": 4.04
+      }
+    },
+    {
+      "variant_id": "P07",
+      "name": "w/o Quantum Residual",
+      "dataset": "SEED-V",
+      "protocol": "cross_subject",
+      "accuracy_mean": 81.85,
+      "accuracy_sd": 7.73,
+      "macro_f1_mean": 81.23,
+      "macro_f1_sd": 8.3,
+      "balanced_accuracy_mean": 81.68,
+      "balanced_accuracy_sd": 8.2,
+      "delta_acc_pp": {
+        "delta": 4.0,
+        "ci_low": 2.54,
+        "ci_high": 5.49
+      },
+      "delta_macro_f1_pp": {
+        "delta": 3.97,
+        "ci_low": 2.36,
+        "ci_high": 5.6
+      }
+    },
+    {
+      "variant_id": "P08",
+      "name": "w/o Shared/Private",
+      "dataset": "SEED-V",
+      "protocol": "cross_subject",
+      "accuracy_mean": 81.78,
+      "accuracy_sd": 7.54,
+      "macro_f1_mean": 81.53,
+      "macro_f1_sd": 7.42,
+      "balanced_accuracy_mean": 81.83,
+      "balanced_accuracy_sd": 7.53,
+      "delta_acc_pp": {
+        "delta": 4.07,
+        "ci_low": 2.4,
+        "ci_high": 5.58
+      },
+      "delta_macro_f1_pp": {
+        "delta": 3.68,
+        "ci_low": 2.13,
+        "ci_high": 5.11
+      }
+    },
+    {
+      "variant_id": "P09",
+      "name": "w/o Token Fusion",
+      "dataset": "SEED-V",
+      "protocol": "cross_subject",
+      "accuracy_mean": 81.26,
+      "accuracy_sd": 7.86,
+      "macro_f1_mean": 80.81,
+      "macro_f1_sd": 8.18,
+      "balanced_accuracy_mean": 81.1,
+      "balanced_accuracy_sd": 8.1,
+      "delta_acc_pp": {
+        "delta": 4.59,
+        "ci_low": 3.3,
+        "ci_high": 5.95
+      },
+      "delta_macro_f1_pp": {
+        "delta": 4.4,
+        "ci_low": 3.11,
+        "ci_high": 5.8
+      }
+    },
+    {
+      "variant_id": "P10",
+      "name": "w/o Raw Fusion",
+      "dataset": "SEED-V",
+      "protocol": "cross_subject",
+      "accuracy_mean": 83.5,
+      "accuracy_sd": 9.67,
+      "macro_f1_mean": 82.9,
+      "macro_f1_sd": 10.16,
+      "balanced_accuracy_mean": 83.16,
+      "balanced_accuracy_sd": 10.03,
+      "delta_acc_pp": {
+        "delta": 2.35,
+        "ci_low": 0.33,
+        "ci_high": 4.45
+      },
+      "delta_macro_f1_pp": {
+        "delta": 2.3,
+        "ci_low": 0.31,
+        "ci_high": 4.37
+      }
+    },
+    {
+      "variant_id": "P11",
+      "name": "w/o Channel Residual",
+      "dataset": "SEED-V",
+      "protocol": "cross_subject",
+      "accuracy_mean": 82.67,
+      "accuracy_sd": 7.68,
+      "macro_f1_mean": 82.1,
+      "macro_f1_sd": 7.95,
+      "balanced_accuracy_mean": 82.33,
+      "balanced_accuracy_sd": 7.92,
+      "delta_acc_pp": {
+        "delta": 3.18,
+        "ci_low": 2.1,
+        "ci_high": 4.2
+      },
+      "delta_macro_f1_pp": {
+        "delta": 3.11,
+        "ci_low": 2.02,
+        "ci_high": 4.14
+      }
+    },
+    {
+      "variant_id": "P12",
+      "name": "w/o Statistical Fusion",
+      "dataset": "SEED-V",
+      "protocol": "cross_subject",
+      "accuracy_mean": 82.37,
+      "accuracy_sd": 7.63,
+      "macro_f1_mean": 82.04,
+      "macro_f1_sd": 7.53,
+      "balanced_accuracy_mean": 82.08,
+      "balanced_accuracy_sd": 7.92,
+      "delta_acc_pp": {
+        "delta": 3.48,
+        "ci_low": 1.94,
+        "ci_high": 5.12
+      },
+      "delta_macro_f1_pp": {
+        "delta": 3.17,
+        "ci_low": 1.7,
+        "ci_high": 4.73
+      }
+    },
+    {
+      "variant_id": "P13",
+      "name": "w/o Expert Fusion",
+      "dataset": "SEED-V",
+      "protocol": "cross_subject",
+      "accuracy_mean": 81.91,
+      "accuracy_sd": 7.42,
+      "macro_f1_mean": 81.32,
+      "macro_f1_sd": 7.8,
+      "balanced_accuracy_mean": 81.67,
+      "balanced_accuracy_sd": 7.54,
+      "delta_acc_pp": {
+        "delta": 3.94,
+        "ci_low": 2.59,
+        "ci_high": 5.37
+      },
+      "delta_macro_f1_pp": {
+        "delta": 3.89,
+        "ci_low": 2.46,
+        "ci_high": 5.47
+      }
+    },
+    {
+      "variant_id": "P14",
+      "name": "w/o Class-wise Gate",
+      "dataset": "SEED-V",
+      "protocol": "cross_subject",
+      "accuracy_mean": 82.04,
+      "accuracy_sd": 7.86,
+      "macro_f1_mean": 81.38,
+      "macro_f1_sd": 8.21,
+      "balanced_accuracy_mean": 81.69,
+      "balanced_accuracy_sd": 8.07,
+      "delta_acc_pp": {
+        "delta": 3.81,
+        "ci_low": 2.31,
+        "ci_high": 5.46
+      },
+      "delta_macro_f1_pp": {
+        "delta": 3.82,
+        "ci_low": 2.15,
+        "ci_high": 5.69
+      }
+    },
+    {
+      "variant_id": "P15",
+      "name": "w/o EEG (Eye-only)",
+      "dataset": "SEED-V",
+      "protocol": "cross_subject",
+      "accuracy_mean": 77.69,
+      "accuracy_sd": 10.09,
+      "macro_f1_mean": 77.18,
+      "macro_f1_sd": 9.9,
+      "balanced_accuracy_mean": 77.44,
+      "balanced_accuracy_sd": 10.0,
+      "delta_acc_pp": {
+        "delta": 8.16,
+        "ci_low": 5.34,
+        "ci_high": 11.28
+      },
+      "delta_macro_f1_pp": {
+        "delta": 8.03,
+        "ci_low": 5.33,
+        "ci_high": 11.03
+      }
+    },
+    {
+      "variant_id": "P16",
+      "name": "w/o Eye (EEG-only)",
+      "dataset": "SEED-V",
+      "protocol": "cross_subject",
+      "accuracy_mean": 64.13,
+      "accuracy_sd": 11.7,
+      "macro_f1_mean": 63.19,
+      "macro_f1_sd": 11.75,
+      "balanced_accuracy_mean": 64.06,
+      "balanced_accuracy_sd": 11.9,
+      "delta_acc_pp": {
+        "delta": 21.72,
+        "ci_low": 18.0,
+        "ci_high": 25.77
+      },
+      "delta_macro_f1_pp": {
+        "delta": 22.02,
+        "ci_low": 18.14,
+        "ci_high": 26.24
+      }
+    },
+    {
+      "variant_id": "P00",
+      "name": "Full Eye4Brain",
+      "dataset": "SEED-V",
+      "protocol": "subject_dependent",
+      "accuracy_mean": 88.64,
+      "accuracy_sd": 7.34,
+      "macro_f1_mean": 87.95,
+      "macro_f1_sd": 7.98,
+      "balanced_accuracy_mean": 88.18,
+      "balanced_accuracy_sd": 7.74,
+      "delta_acc_pp": null,
+      "delta_macro_f1_pp": null
+    },
+    {
+      "variant_id": "P01",
+      "name": "w/o EEG Spatial Graph",
+      "dataset": "SEED-V",
+      "protocol": "subject_dependent",
+      "accuracy_mean": 84.76,
+      "accuracy_sd": 7.19,
+      "macro_f1_mean": 84.16,
+      "macro_f1_sd": 7.42,
+      "balanced_accuracy_mean": 84.74,
+      "balanced_accuracy_sd": 7.54,
+      "delta_acc_pp": {
+        "delta": 3.87,
+        "ci_low": 2.45,
+        "ci_high": 5.32
+      },
+      "delta_macro_f1_pp": {
+        "delta": 3.8,
+        "ci_low": 2.18,
+        "ci_high": 5.45
+      }
+    },
+    {
+      "variant_id": "P02",
+      "name": "w/o Eye Group Encoder",
+      "dataset": "SEED-V",
+      "protocol": "subject_dependent",
+      "accuracy_mean": 84.91,
+      "accuracy_sd": 8.21,
+      "macro_f1_mean": 84.34,
+      "macro_f1_sd": 8.44,
+      "balanced_accuracy_mean": 84.41,
+      "balanced_accuracy_sd": 8.4,
+      "delta_acc_pp": {
+        "delta": 3.73,
+        "ci_low": 2.37,
+        "ci_high": 5.12
+      },
+      "delta_macro_f1_pp": {
+        "delta": 3.61,
+        "ci_low": 2.2,
+        "ci_high": 5.11
+      }
+    },
+    {
+      "variant_id": "P03",
+      "name": "w/o Temporal Alignment",
+      "dataset": "SEED-V",
+      "protocol": "subject_dependent",
+      "accuracy_mean": 84.9,
+      "accuracy_sd": 8.08,
+      "macro_f1_mean": 84.34,
+      "macro_f1_sd": 8.33,
+      "balanced_accuracy_mean": 84.76,
+      "balanced_accuracy_sd": 8.1,
+      "delta_acc_pp": {
+        "delta": 3.74,
+        "ci_low": 2.08,
+        "ci_high": 5.48
+      },
+      "delta_macro_f1_pp": {
+        "delta": 3.62,
+        "ci_low": 1.93,
+        "ci_high": 5.32
+      }
+    },
+    {
+      "variant_id": "P04",
+      "name": "w/o Temporal Mixer",
+      "dataset": "SEED-V",
+      "protocol": "subject_dependent",
+      "accuracy_mean": 85.07,
+      "accuracy_sd": 9.33,
+      "macro_f1_mean": 84.14,
+      "macro_f1_sd": 9.81,
+      "balanced_accuracy_mean": 84.69,
+      "balanced_accuracy_sd": 9.23,
+      "delta_acc_pp": {
+        "delta": 3.57,
+        "ci_low": 1.76,
+        "ci_high": 5.49
+      },
+      "delta_macro_f1_pp": {
+        "delta": 3.81,
+        "ci_low": 2.15,
+        "ci_high": 5.6
+      }
+    },
+    {
+      "variant_id": "P05",
+      "name": "w/o Quantum Q/K",
+      "dataset": "SEED-V",
+      "protocol": "subject_dependent",
+      "accuracy_mean": 84.4,
+      "accuracy_sd": 8.86,
+      "macro_f1_mean": 83.63,
+      "macro_f1_sd": 9.24,
+      "balanced_accuracy_mean": 84.05,
+      "balanced_accuracy_sd": 8.97,
+      "delta_acc_pp": {
+        "delta": 4.23,
+        "ci_low": 2.64,
+        "ci_high": 5.8
+      },
+      "delta_macro_f1_pp": {
+        "delta": 4.32,
+        "ci_low": 2.77,
+        "ci_high": 5.83
+      }
+    },
+    {
+      "variant_id": "P06",
+      "name": "w/o Classical Cross-Attention",
+      "dataset": "SEED-V",
+      "protocol": "subject_dependent",
+      "accuracy_mean": 84.36,
+      "accuracy_sd": 9.29,
+      "macro_f1_mean": 83.39,
+      "macro_f1_sd": 9.72,
+      "balanced_accuracy_mean": 83.91,
+      "balanced_accuracy_sd": 9.32,
+      "delta_acc_pp": {
+        "delta": 4.28,
+        "ci_low": 2.48,
+        "ci_high": 5.98
+      },
+      "delta_macro_f1_pp": {
+        "delta": 4.56,
+        "ci_low": 2.62,
+        "ci_high": 6.39
+      }
+    },
+    {
+      "variant_id": "P07",
+      "name": "w/o Quantum Residual",
+      "dataset": "SEED-V",
+      "protocol": "subject_dependent",
+      "accuracy_mean": 84.2,
+      "accuracy_sd": 8.95,
+      "macro_f1_mean": 83.56,
+      "macro_f1_sd": 9.45,
+      "balanced_accuracy_mean": 84.08,
+      "balanced_accuracy_sd": 8.63,
+      "delta_acc_pp": {
+        "delta": 4.44,
+        "ci_low": 2.76,
+        "ci_high": 6.28
+      },
+      "delta_macro_f1_pp": {
+        "delta": 4.39,
+        "ci_low": 2.76,
+        "ci_high": 6.23
+      }
+    },
+    {
+      "variant_id": "P08",
+      "name": "w/o Shared/Private",
+      "dataset": "SEED-V",
+      "protocol": "subject_dependent",
+      "accuracy_mean": 84.08,
+      "accuracy_sd": 9.17,
+      "macro_f1_mean": 83.5,
+      "macro_f1_sd": 9.15,
+      "balanced_accuracy_mean": 83.85,
+      "balanced_accuracy_sd": 8.97,
+      "delta_acc_pp": {
+        "delta": 4.56,
+        "ci_low": 3.12,
+        "ci_high": 5.97
+      },
+      "delta_macro_f1_pp": {
+        "delta": 4.46,
+        "ci_low": 3.1,
+        "ci_high": 5.8
+      }
+    },
+    {
+      "variant_id": "P09",
+      "name": "w/o Token Fusion",
+      "dataset": "SEED-V",
+      "protocol": "subject_dependent",
+      "accuracy_mean": 84.67,
+      "accuracy_sd": 8.66,
+      "macro_f1_mean": 84.09,
+      "macro_f1_sd": 9.0,
+      "balanced_accuracy_mean": 84.53,
+      "balanced_accuracy_sd": 8.7,
+      "delta_acc_pp": {
+        "delta": 3.96,
+        "ci_low": 2.16,
+        "ci_high": 5.9
+      },
+      "delta_macro_f1_pp": {
+        "delta": 3.87,
+        "ci_low": 2.17,
+        "ci_high": 5.6
+      }
+    },
+    {
+      "variant_id": "P10",
+      "name": "w/o Raw Fusion",
+      "dataset": "SEED-V",
+      "protocol": "subject_dependent",
+      "accuracy_mean": 84.97,
+      "accuracy_sd": 9.13,
+      "macro_f1_mean": 83.96,
+      "macro_f1_sd": 9.89,
+      "balanced_accuracy_mean": 84.51,
+      "balanced_accuracy_sd": 9.5,
+      "delta_acc_pp": {
+        "delta": 3.67,
+        "ci_low": 2.0,
+        "ci_high": 5.35
+      },
+      "delta_macro_f1_pp": {
+        "delta": 4.0,
+        "ci_low": 2.22,
+        "ci_high": 5.71
+      }
+    },
+    {
+      "variant_id": "P11",
+      "name": "w/o Channel Residual",
+      "dataset": "SEED-V",
+      "protocol": "subject_dependent",
+      "accuracy_mean": 85.13,
+      "accuracy_sd": 7.96,
+      "macro_f1_mean": 84.55,
+      "macro_f1_sd": 8.13,
+      "balanced_accuracy_mean": 84.81,
+      "balanced_accuracy_sd": 8.18,
+      "delta_acc_pp": {
+        "delta": 3.51,
+        "ci_low": 2.29,
+        "ci_high": 4.83
+      },
+      "delta_macro_f1_pp": {
+        "delta": 3.4,
+        "ci_low": 2.24,
+        "ci_high": 4.54
+      }
+    },
+    {
+      "variant_id": "P12",
+      "name": "w/o Statistical Fusion",
+      "dataset": "SEED-V",
+      "protocol": "subject_dependent",
+      "accuracy_mean": 85.05,
+      "accuracy_sd": 7.59,
+      "macro_f1_mean": 84.27,
+      "macro_f1_sd": 7.65,
+      "balanced_accuracy_mean": 84.72,
+      "balanced_accuracy_sd": 7.7,
+      "delta_acc_pp": {
+        "delta": 3.58,
+        "ci_low": 2.05,
+        "ci_high": 5.13
+      },
+      "delta_macro_f1_pp": {
+        "delta": 3.68,
+        "ci_low": 1.97,
+        "ci_high": 5.42
+      }
+    },
+    {
+      "variant_id": "P13",
+      "name": "w/o Expert Fusion",
+      "dataset": "SEED-V",
+      "protocol": "subject_dependent",
+      "accuracy_mean": 84.94,
+      "accuracy_sd": 8.22,
+      "macro_f1_mean": 84.37,
+      "macro_f1_sd": 8.52,
+      "balanced_accuracy_mean": 84.82,
+      "balanced_accuracy_sd": 8.37,
+      "delta_acc_pp": {
+        "delta": 3.69,
+        "ci_low": 2.31,
+        "ci_high": 5.01
+      },
+      "delta_macro_f1_pp": {
+        "delta": 3.58,
+        "ci_low": 2.09,
+        "ci_high": 4.97
+      }
+    },
+    {
+      "variant_id": "P14",
+      "name": "w/o Class-wise Gate",
+      "dataset": "SEED-V",
+      "protocol": "subject_dependent",
+      "accuracy_mean": 84.04,
+      "accuracy_sd": 8.58,
+      "macro_f1_mean": 83.11,
+      "macro_f1_sd": 9.21,
+      "balanced_accuracy_mean": 83.6,
+      "balanced_accuracy_sd": 8.73,
+      "delta_acc_pp": {
+        "delta": 4.59,
+        "ci_low": 2.88,
+        "ci_high": 6.26
+      },
+      "delta_macro_f1_pp": {
+        "delta": 4.84,
+        "ci_low": 3.02,
+        "ci_high": 6.61
+      }
+    },
+    {
+      "variant_id": "P15",
+      "name": "w/o EEG (Eye-only)",
+      "dataset": "SEED-V",
+      "protocol": "subject_dependent",
+      "accuracy_mean": 80.11,
+      "accuracy_sd": 9.79,
+      "macro_f1_mean": 78.57,
+      "macro_f1_sd": 10.66,
+      "balanced_accuracy_mean": 79.65,
+      "balanced_accuracy_sd": 10.36,
+      "delta_acc_pp": {
+        "delta": 8.52,
+        "ci_low": 6.07,
+        "ci_high": 11.23
+      },
+      "delta_macro_f1_pp": {
+        "delta": 9.39,
+        "ci_low": 6.55,
+        "ci_high": 12.55
+      }
+    },
+    {
+      "variant_id": "P16",
+      "name": "w/o Eye (EEG-only)",
+      "dataset": "SEED-V",
+      "protocol": "subject_dependent",
+      "accuracy_mean": 69.6,
+      "accuracy_sd": 11.28,
+      "macro_f1_mean": 68.29,
+      "macro_f1_sd": 11.69,
+      "balanced_accuracy_mean": 69.64,
+      "balanced_accuracy_sd": 10.99,
+      "delta_acc_pp": {
+        "delta": 19.04,
+        "ci_low": 14.77,
+        "ci_high": 23.59
+      },
+      "delta_macro_f1_pp": {
+        "delta": 19.66,
+        "ci_low": 15.16,
+        "ci_high": 24.46
+      }
+    }
+  ]
+}
